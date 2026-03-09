@@ -1,1 +1,17 @@
+unity 개발 중 이슈 및 에러 모음
 
+
+1. 캐릭터 이동
+```
+input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+```
+> InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings
+
+원인
+unity의 입력 패키지 업데이트로 인한 레거시 패키지와의 충돌인듯
+https://j1-story.tistory.com/9
+
+해결방법
+Active Input Handling 값을 Both로 설정 한다. 
+
+-> [Edit] - [Project Settings] - [Player] - [Other Setting] - [Configuration] - [Active Input Handling*] - [Both]
